@@ -85,19 +85,19 @@ const getAppToken = async () => {
 }
 
 export const areYouLive = async () => {
-    // let token = (await db.admin.findFirst({
-    //     where: { field: 'twitchEmbedToken' }
-    // }))?.value;
+    // return [];
+    let token = (await db.admin.findFirst({
+        where: { field: 'twitchEmbedToken' }
+    }))?.value;
     
-    // let res = await fetchStreams(token);
+    let res = await fetchStreams(token);
 
-    // if (res.status === 401) { // unauthorized
-    //     token = await getAppToken();
-    //     res = await fetchStreams(token);
-    // }
-    // if (!res.ok) return false;
+    if (res.status === 401) { // unauthorized
+        token = await getAppToken();
+        res = await fetchStreams(token);
+    }
+    if (!res.ok) return false;
 
-    // const data = await res.json();
-    // return data.data; // empty array is offline. non empty is live.
-    return [];
+    const data = await res.json();
+    return data.data; // empty array is offline. non empty is live.
 }

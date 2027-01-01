@@ -9,7 +9,7 @@
     "start": "next start",
     "pm2start": "pm2 start npm --name $npm_package_name -- start",
     "deploy": "npm run pm2delete pm2 start npm --name $npm_package_name -- start",
-    "fulldeploy": "git fetch && git pull origin main && npm ci && npm run build && sudo systemctl restart gogcomm",
+    "fulldeploy": "git fetch && git pull origin main && npm ci && npm run build && sudo systemctl restart videovomit.service",
     "order": "echo 'fetch, pull, pm2 delete, run build, pm2 start'",
     "pm2delete": "pm2 delete $npm_package_name || true"
   },

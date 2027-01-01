@@ -86,6 +86,7 @@ const getAppToken = async () => {
 
 export const areYouLive = async () => {
     // return [];
+    console.log(await db.admin)
     let token = (await db.admin.findFirst({
         where: { field: 'twitchEmbedToken' }
     }))?.value;
